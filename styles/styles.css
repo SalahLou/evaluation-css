@@ -1,0 +1,602 @@
+/* ============================================================
+STYLES.CSS — Feuille de styles commune à index.html et top30.html
+Projet : Sézane — Évaluation HTML/CSS
+Approche : Mobile First
+Layout : CSS Grid pour la structure, Flexbox pour l'interne
+Breakpoints : 770px | 1024px
+============================================================ */
+
+
+/* ============================================================
+RESET — Remise à zéro des styles navigateur
+============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+
+/* ============================================================
+BASE — Styles globaux
+============================================================ */
+
+/* Image de fond derrière toute la page */
+html {
+  background: url('images/img/bg_pattern.png');
+}
+
+/* Police principale : Oswald pour la nav, les titres de cards */
+body {
+  font-family: "Oswald", sans-serif;
+}
+
+/* Titre principal (French Heroes sur Top 30) */
+h1 {
+  font-weight: 500;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 50px;
+  padding: 30px 0;
+}
+
+/* Titres de section (Collection printemps dans le lookbook) */
+h3 {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+
+/* ============================================================
+NAVIGATION — Commune aux 2 pages
+Mobile  : fixed, fond bg_pattern, logo centré, burger visible
+1024px+ : liens visibles, comportement différent selon la page
+============================================================ */
+.main-nav {
+  /* Mobile first : fixée en haut, fond texturé */
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 0;
+  background: url('images/img/bg_pattern.png');
+}
+
+/* À partir de 1024px : fond transparent, padding plus généreux */
+@media screen and (min-width: 1024px) {
+  .main-nav {
+    background: transparent;
+    padding: 25px 0;
+  }
+}
+
+/* Logo : centré en mobile grâce au justify-content: center du nav */
+.main-nav .logo {
+  display: flex;
+  align-items: center;
+}
+
+/* Espacement entre le logo et le premier lien en desktop */
+@media screen and (min-width: 1024px) {
+  .main-nav .logo {
+    margin-right: 100px;
+  }
+}
+
+/* Taille minimale du SVG logo */
+.main-nav .logo svg {
+  min-width: 114px;
+}
+
+@media screen and (min-width: 1024px) {
+  .main-nav .logo svg {
+    min-width: 164px;
+  }
+}
+
+/* Liens de nav : cachés en mobile, affichés à partir de 1024px */
+.main-nav a:not(.logo) {
+  display: none;
+}
+
+@media screen and (min-width: 1024px) {
+  .main-nav a:not(.logo) {
+    display: inline-block;
+  }
+  
+  /* Style des liens en desktop */
+  .main-nav a {
+    color: inherit;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 15px;
+    margin: 0 10px;
+  }
+}
+
+
+/* ============================================================
+BURGER MENU — Visible uniquement en mobile, non fonctionnel
+Dessiné avec 3 div (barres horizontales)
+============================================================ */
+.burger-menu {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 25px;
+  height: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+/* Caché à partir de 1024px (menu complet visible) */
+@media screen and (min-width: 1024px) {
+  .burger-menu {
+    display: none;
+  }
+}
+
+/* Chaque barre du burger */
+.burger-menu div {
+  height: 2px;
+  background: #000;
+  width: 100%;
+}
+
+
+/* ============================================================
+PAGE HOMEPAGE — Styles spécifiques
+Nav : absolute en desktop (flotte au-dessus du shop, pas dans le flux)
+SVG logo : blanc en desktop
+Cards : texte blanc
+Padding-top mobile pour compenser la nav fixée
+============================================================ */
+.page-homepage {
+  /* Compense la hauteur de la nav fixée en mobile */
+  padding-top: 67px;
+}
+
+@media screen and (min-width: 1024px) {
+  .page-homepage {
+    padding-top: 0;
+  }
+}
+
+/* Nav homepage en desktop : absolute, par-dessus les images du shop */
+@media screen and (min-width: 1024px) {
+  .page-homepage .main-nav {
+    position: absolute;
+    color: #fff;
+  }
+  
+  /* Logo SVG devient blanc pour contraster sur les images */
+  .page-homepage .main-nav svg {
+    fill: #fff;
+  }
+}
+
+/* Couleur de texte des cards homepage : blanc (sur fond image) */
+.page-homepage .card {
+  color: #fff;
+}
+
+
+/* ============================================================
+PAGE TOP 30 — Styles spécifiques
+Nav : static en desktop (dans le flux HTML normal)
+SVG logo : noir
+Padding-top mobile pour compenser la nav fixée
+============================================================ */
+.page-top30 {
+  padding-top: 67px;
+}
+
+@media screen and (min-width: 1024px) {
+  .page-top30 {
+    padding-top: 0;
+  }
+}
+
+/* Nav top30 en desktop : dans le flux (static), fond texturé */
+@media screen and (min-width: 1024px) {
+  .page-top30 .main-nav {
+    position: static;
+    background: url('images/img/bg_pattern.png');
+    color: #000;
+  }
+  
+  .page-top30 .main-nav svg {
+    fill: #000;
+  }
+}
+
+
+/* ============================================================
+SHOP — GRILLE DE CARDS HOMEPAGE
+CSS Grid — structure principale (12 colonnes)
+Design fluide : pas de max-width sur cette section
+Mobile first : on définit d'abord le mobile, puis on enrichit
+============================================================ */
+
+/* Conteneur grid — 12 colonnes */
+.grid {
+  display: grid;
+}
+
+/* Grille du shop homepage : 12 colonnes fluides */
+.shop-categories {
+  grid-template-columns: repeat(12, 1fr);
+}
+
+/* === Cards petites (sans .card--big) ===
+Mobile  : 2 par ligne → span 6 sur 12
+770px+  : 4 par ligne → span 3 sur 12
+*/
+.shop-categories .card:not(.card--big) {
+  grid-column: span 6;
+}
+
+@media screen and (min-width: 770px) {
+  .shop-categories .card:not(.card--big) {
+    grid-column: span 3;
+  }
+}
+
+/* === Cards grandes (.card--big) ===
+Mobile  : 1 par ligne → pleine largeur (span 12)
+770px+  : 3 côte à côte → span 4 sur 12
+*/
+.shop-categories .card.card--big {
+  grid-column: span 12;
+}
+
+@media screen and (min-width: 770px) {
+  .shop-categories .card.card--big {
+    grid-column: span 4;
+  }
+}
+
+/* === Style commun aux cards homepage ===
+Flexbox pour l'organisation interne (image + titre)
+*/
+.card {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Image de la card : couvre tout l'espace disponible */
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Titre : centré absolument au milieu de l'image */
+.card h2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  font-weight: 700;
+  text-transform: uppercase;
+  width: 100%;
+  text-align: center;
+  font-size: 20px;
+}
+
+@media screen and (min-width: 770px) {
+  .card h2 {
+    font-size: 25px;
+  }
+}
+
+
+/* ============================================================
+SECTION TOP 30 — Conteneur principal
+Centré horizontalement, max-width 1300px
+En dessous : 100% de la largeur
+============================================================ */
+.top30-wrapper {
+  max-width: 1300px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Grille Top 30 — 12 colonnes avec gap */
+.top30-grid {
+  grid-template-columns: repeat(12, 1fr);
+  gap: 25px;
+}
+
+/* === Cards grandes Top 30 (.card--big) ===
+Mobile  : 2 par ligne → span 6
+770px+  : toujours 2 par ligne → span 6
+*/
+.top30-grid .card.card--big {
+  grid-column: span 6;
+}
+
+/* === Cards petites Top 30 ===
+Mobile  : 2 par ligne → span 6
+770px+  : 4 par ligne → span 3
+*/
+.top30-grid .card:not(.card--big) {
+  grid-column: span 6;
+}
+
+@media screen and (min-width: 770px) {
+  .top30-grid .card:not(.card--big) {
+    grid-column: span 3;
+  }
+}
+
+/* Image de la card Top 30 */
+.card__img {
+  width: 100%;
+  overflow: hidden;
+}
+
+.card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Zone texte sous l'image : flexbox pour aligner titre et prix */
+.card__txt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0 5px;
+  color: #000;
+}
+
+/* Titre de la card Top 30 */
+.card__title {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Prix avec tiret avant */
+.price {
+  font-size: 13px;
+  font-family: "Libre Baskerville", serif;
+}
+
+.price::before {
+  content: ' — ';
+}
+
+
+/* ============================================================
+LOOKBOOK — Identique sur les 2 pages
+Hauteur 100vh, texte centré, image en HTML, overlay CSS
+============================================================ */
+.lookbook {
+  height: 100vh;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Overlay sombre entre l'image et le texte pour la lisibilité */
+.lookbook::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* raccourci pour top:0 right:0 bottom:0 left:0 */
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* Zone texte : centrée absolument par-dessus l'overlay */
+.lookbook__txt {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* Titre lookbook */
+.lookbook h3 {
+  font-size: 3rem;
+}
+
+/* Image de fond : couvre tout le conteneur */
+.lookbook img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+
+/* ============================================================
+BOUTON — Utilisé dans le lookbook
+Hover : fond blanc transparent + élargissement avec transition
+============================================================ */
+.btn {
+  text-decoration: none;
+  display: inline-block;
+  color: #fff;
+  text-transform: uppercase;
+  border: 2px solid #fff;
+  padding: 1rem 2rem;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transition: 0.3s all ease-in-out;
+}
+
+/* Effet hover : fond semi-transparent + padding augmenté */
+.btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 1rem 2.5rem;
+}
+
+
+/* ============================================================
+FOOTER — Identique sur les 2 pages
+CSS Grid responsive avec auto-fit
+Mobile : colonnes empilées
+Progressivement : jusqu'à 4 colonnes côte à côte
+Max-width : 1300px, centré
+Padding latéral : 2rem (consigne)
+============================================================ */
+.footer {
+  background: url('images/img/bg_pattern.png');
+  padding: 0 2rem; /* Padding latéral de 2rem — consigne */
+}
+
+/* Wrapper intérieur : limité à 1300px, centré */
+.footer__wrapper {
+  max-width: 1300px;
+  margin: 50px auto;
+  display: grid;
+  /* auto-fit + minmax(250px) : ajoute une colonne quand il y a 250px de disponibles */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+/* Chaque colonne footer : flex column pour empiler les liens */
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Titres de section footer */
+.footer h4 {
+  text-transform: uppercase;
+  font-weight: normal;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+/* Sous-titres (FAQ, Nous contacter) — police Baskerville */
+.footer h5 {
+  font-family: "Libre Baskerville", serif;
+  font-weight: 700;
+  font-size: 12px;
+  margin: 0.3rem 0;
+}
+
+/* Liens footer — police Baskerville, pas de décoration */
+.footer a {
+  font-family: "Libre Baskerville", serif;
+  font-size: 12px;
+  margin-bottom: 0.3rem;
+  text-decoration: none;
+  color: #000;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* ============================================================
+FORMULAIRE — Newsletter dans le footer
+============================================================ */
+form {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+form input {
+  padding: 0.8rem 1rem;
+}
+
+/* Champ email : fond transparent, bordure discrète */
+form input[type="text"] {
+  background: none;
+  border: 1px solid rgba(0, 0, 0, 0.185);
+  font-family: "Libre Baskerville", serif;
+  font-size: 12px;
+  width: 170px;
+}
+
+/* Bouton submit : fond noir, texte blanc */
+form input[type="submit"] {
+  background: #000;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+
+/* ============================================================
+RÉSEAUX SOCIAUX — Icônes Font Awesome dans le footer
+Survol coloré géré via nth-of-type (aucune classe sur les liens)
+============================================================ */
+.social {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.5rem 0;
+}
+
+/* Style de base des liens réseaux */
+.social a {
+  color: #000;
+  text-decoration: none;
+  transition: 0.3s all ease-in-out;
+}
+
+/* Couleurs de survol par réseau social — sélecteur nth-of-type */
+.social a:nth-of-type(1):hover { color: orange; }              /* Instagram */
+.social a:nth-of-type(2):hover { color: rgb(47, 57, 66); }    /* X / Twitter */
+.social a:nth-of-type(3):hover { color: rgb(0, 102, 255); }   /* Facebook */
+.social a:nth-of-type(4):hover { color: rgb(218, 44, 32); }   /* Pinterest */
+.social a:nth-of-type(5):hover { color: rgb(48, 32, 3); }     /* TikTok */
+.social a:nth-of-type(6):hover { color: rgb(201, 14, 8); }    /* YouTube */
+
+/* Taille des icônes */
+.social i {
+  font-size: 17px;
+}
